@@ -1,0 +1,129 @@
+[zh-cn]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens 是专为 TerraMaster TOS 打造的原创只读存储用量分析工具。它会扫描您授权的共享文件夹，以树状图显示各文件夹的占用情况，列出最大的文件，保存扫描历史记录，并按自上次扫描以来的增长量对文件夹排序。它绝不会删除、移动或修改您的文件。请先在 TOS 的共享文件夹权限中，为 Storage Lens 应用用户授予您希望分析的共享文件夹的只读访问权限，然后在 Web 界面中运行扫描。扫描历史记录保存在 NAS 上的应用数据目录中。"
+
+[zh-hk]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens 是專為 TerraMaster TOS 打造的原創唯讀儲存用量分析工具。它會掃描您授權的共享資料夾，以樹狀圖顯示各資料夾的佔用情況，列出最大的檔案，保存掃描歷史記錄，並按自上次掃描以來的增長量對資料夾排序。它絕不會刪除、移動或修改您的檔案。請先在 TOS 的共享資料夾權限中，為 Storage Lens 應用程式用戶授予您希望分析的共享資料夾的唯讀存取權限，然後在 Web 介面中執行掃描。掃描歷史記錄保存在 NAS 上的應用程式數據目錄中。"
+
+[en-us]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens is an original read-only storage usage analyzer built for TerraMaster TOS. It scans shared folders you authorize, shows folder usage in a treemap, lists the largest files, keeps scan history, and ranks folders that grew since the previous scan. It never deletes, moves, or modifies your files. Grant the Storage Lens application user read-only access to the shared folders you want to analyze in TOS shared-folder permissions, then run a scan from the web interface. Scan history is stored in the application data directory on the NAS."
+
+[ko-kr]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens는 TerraMaster TOS용으로 만든 오리지널 읽기 전용 스토리지 사용량 분석 도구입니다. 사용자가 권한을 부여한 공유 폴더를 스캔하고, 폴더 사용량을 트리맵으로 표시하며, 가장 큰 파일 목록을 보여주고, 스캔 기록을 보관하며, 이전 스캔 이후 증가한 폴더 순위를 매깁니다. 파일을 삭제하거나 이동하거나 수정하는 일은 절대 없습니다. TOS 공유 폴더 권한에서 분석하려는 공유 폴더에 대해 Storage Lens 애플리케이션 사용자에게 읽기 전용 접근 권한을 부여한 뒤, 웹 인터페이스에서 스캔을 실행하십시오. 스캔 기록은 NAS의 애플리케이션 데이터 디렉터리에 저장됩니다."
+
+[ja-jp]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens は TerraMaster TOS 向けに開発された、オリジナルの読み取り専用ストレージ使用量アナライザーです。許可した共有フォルダーをスキャンし、フォルダーごとの使用量をツリーマップで表示し、最大のファイルを一覧し、スキャン履歴を保持し、前回のスキャンから増加したフォルダーを順位付けします。ファイルを削除、移動、変更することは決してありません。TOS の共有フォルダー権限で、分析したい共有フォルダーに対して Storage Lens アプリケーションユーザーに読み取り専用アクセスを許可してから、Web インターフェースでスキャンを実行してください。スキャン履歴は NAS 上のアプリケーションデータディレクトリに保存されます。"
+
+[de-de]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens ist ein originaler, schreibgeschützter Analyzer für die Speichernutzung, der für TerraMaster TOS entwickelt wurde. Er scannt die von Ihnen autorisierten freigegebenen Ordner, zeigt die Ordnernutzung in einer Treemap, listet die größten Dateien auf, speichert den Scanverlauf und ordnet Ordner nach ihrem Wachstum seit dem vorherigen Scan. Er löscht, verschiebt oder verändert Ihre Dateien niemals. Gewähren Sie dem Anwendungsbenutzer von Storage Lens in den TOS-Berechtigungen für freigegebene Ordner schreibgeschützten Zugriff auf die freigegebenen Ordner, die Sie analysieren möchten, und führen Sie dann einen Scan über die Weboberfläche aus. Der Scanverlauf wird im Anwendungsdatenverzeichnis auf dem NAS gespeichert."
+
+[fr-fr]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens est un analyseur original en lecture seule de l'utilisation du stockage, conçu pour TerraMaster TOS. Il analyse les dossiers partagés que vous autorisez, affiche l'utilisation des dossiers dans une carte arborescente (treemap), répertorie les fichiers les plus volumineux, conserve l'historique des analyses et classe les dossiers qui ont augmenté depuis l'analyse précédente. Il ne supprime, ne déplace ni ne modifie jamais vos fichiers. Accordez à l'utilisateur de l'application Storage Lens un accès en lecture seule aux dossiers partagés que vous souhaitez analyser dans les autorisations des dossiers partagés de TOS, puis lancez une analyse depuis l'interface Web. L'historique des analyses est stocké dans le répertoire de données de l'application sur le NAS."
+
+[it-it]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens è un analizzatore originale e di sola lettura dell'utilizzo dello spazio di archiviazione, realizzato per TerraMaster TOS. Esegue la scansione delle cartelle condivise da te autorizzate, mostra l'utilizzo delle cartelle in una treemap, elenca i file più grandi, conserva la cronologia delle scansioni e classifica le cartelle cresciute rispetto alla scansione precedente. Non elimina, sposta o modifica mai i tuoi file. Concedi all'utente dell'applicazione Storage Lens l'accesso di sola lettura alle cartelle condivise che desideri analizzare nelle autorizzazioni delle cartelle condivise di TOS, quindi esegui una scansione dall'interfaccia Web. La cronologia delle scansioni è archiviata nella directory dei dati dell'applicazione sul NAS."
+
+[es-es]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens es un analizador original de solo lectura del uso del almacenamiento, creado para TerraMaster TOS. Escanea las carpetas compartidas que autorizas, muestra el uso de las carpetas en un mapa de árbol (treemap), enumera los archivos más grandes, guarda el historial de escaneos y clasifica las carpetas que crecieron desde el escaneo anterior. Nunca elimina, mueve ni modifica tus archivos. Concede al usuario de la aplicación Storage Lens acceso de solo lectura a las carpetas compartidas que quieras analizar en los permisos de carpetas compartidas de TOS y, a continuación, ejecuta un escaneo desde la interfaz web. El historial de escaneos se almacena en el directorio de datos de la aplicación en el NAS."
+
+[hu-hu]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "A Storage Lens egy eredeti, csak olvasható tárhelyhasználat-elemző, amelyet a TerraMaster TOS rendszerhez készítettek. Beolvassa az Ön által engedélyezett megosztott mappákat, fatérkép diagramon mutatja a mappák tárhelyhasználatát, listázza a legnagyobb fájlokat, megőrzi a beolvasási előzményeket, és rangsorolja azokat a mappákat, amelyek az előző beolvasás óta növekedtek. Soha nem törli, helyezi át vagy módosítja a fájljait. A TOS megosztott mappákra vonatkozó jogosultságainál adjon csak olvasható hozzáférést a Storage Lens alkalmazás felhasználójának azokhoz a megosztott mappákhoz, amelyeket elemezni szeretne, majd indítson beolvasást a webes felületről. A beolvasási előzmények a NAS-on található alkalmazásadat-könyvtárban tárolódnak."
+
+[pl-pl]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens to oryginalny analizator wykorzystania pamięci masowej działający wyłącznie w trybie tylko do odczytu, stworzony dla TerraMaster TOS. Skanuje autoryzowane przez Ciebie foldery udostępnione, pokazuje wykorzystanie folderów na mapie drzewa (treemap), wyświetla listę największych plików, przechowuje historię skanowań i tworzy ranking folderów, które urosły od poprzedniego skanowania. Nigdy nie usuwa, nie przenosi ani nie modyfikuje Twoich plików. W uprawnieniach folderów udostępnionych w TOS przyznaj użytkownikowi aplikacji Storage Lens dostęp tylko do odczytu do folderów udostępnionych, które chcesz przeanalizować, a następnie uruchom skanowanie z interfejsu internetowego. Historia skanowań jest przechowywana w katalogu danych aplikacji na urządzeniu NAS."
+
+[tr-tr]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens, TerraMaster TOS için geliştirilmiş, özgün ve salt okunur bir depolama kullanımı analiz aracıdır. Yetkilendirdiğiniz paylaşılan klasörleri tarar, klasör kullanımını bir ağaç haritasında (treemap) gösterir, en büyük dosyaları listeler, tarama geçmişini saklar ve önceki taramadan bu yana büyüyen klasörleri sıralar. Dosyalarınızı asla silmez, taşımaz veya değiştirmez. TOS paylaşılan klasör izinlerinde, analiz etmek istediğiniz paylaşılan klasörlere Storage Lens uygulama kullanıcısına salt okunur erişim verin, ardından web arayüzünden bir tarama çalıştırın. Tarama geçmişi, NAS üzerindeki uygulama verileri dizininde saklanır."
+
+[ru-ru]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens — это оригинальный анализатор использования хранилища, работающий только в режиме чтения и созданный для TerraMaster TOS. Он сканирует разрешённые вами общие папки, показывает использование папок в виде древовидной карты (treemap), перечисляет самые большие файлы, хранит историю сканирований и ранжирует папки, выросшие с момента предыдущего сканирования. Он никогда не удаляет, не перемещает и не изменяет ваши файлы. В разрешениях общих папок TOS предоставьте пользователю приложения Storage Lens доступ только для чтения к общим папкам, которые вы хотите проанализировать, а затем запустите сканирование из веб-интерфейса. История сканирований хранится в каталоге данных приложения на NAS."
+
+[pt-pt]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "O Storage Lens é um analisador original, só de leitura, da utilização do armazenamento, criado para o TerraMaster TOS. Analisa as pastas partilhadas que autorizar, mostra a utilização das pastas num mapa em árvore (treemap), lista os ficheiros maiores, guarda o histórico de análises e classifica as pastas que cresceram desde a análise anterior. Nunca elimina, move nem modifica os seus ficheiros. Conceda ao utilizador da aplicação Storage Lens acesso só de leitura às pastas partilhadas que pretende analisar nas permissões de pastas partilhadas do TOS e, em seguida, execute uma análise a partir da interface Web. O histórico de análises é guardado no diretório de dados da aplicação no NAS."
+
+[cs-cz]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens je originální analyzátor využití úložiště pouze pro čtení, vytvořený pro TerraMaster TOS. Skenuje sdílené složky, které povolíte, zobrazuje využití složek v mapě stromu (treemap), vypisuje největší soubory, uchovává historii skenování a řadí složky, které od předchozího skenování narostly. Nikdy nemaže, nepřesouvá ani nemění vaše soubory. V oprávněních sdílených složek v TOS udělte uživateli aplikace Storage Lens přístup pouze pro čtení ke sdíleným složkám, které chcete analyzovat, a poté spusťte skenování z webového rozhraní. Historie skenování se ukládá do adresáře dat aplikace na zařízení NAS."
+
+[da-dk]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens er en original lagerforbrugsanalysator med skrivebeskyttet adgang, bygget til TerraMaster TOS. Den scanner de delte mapper, du giver adgang til, viser mappeforbrug i et trædiagram (treemap), viser de største filer, gemmer scanningshistorik og rangerer mapper, der er vokset siden den forrige scanning. Den sletter, flytter eller ændrer aldrig dine filer. Giv Storage Lens-applikationsbrugeren skrivebeskyttet adgang til de delte mapper, du vil analysere, i TOS' tilladelser for delte mapper, og kør derefter en scanning fra webgrænsefladen. Scanningshistorikken gemmes i applikationens datamappe på NAS'en."
+
+[nl-nl]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens is een originele, alleen-lezen analysetool voor opslaggebruik, gebouwd voor TerraMaster TOS. De tool scant de gedeelde mappen die u autoriseert, toont het mapgebruik in een treemap, vermeldt de grootste bestanden, bewaart de scangeschiedenis en rangschikt mappen die sinds de vorige scan zijn gegroeid. De tool verwijdert, verplaatst of wijzigt uw bestanden nooit. Verleen de applicatiegebruiker van Storage Lens alleen-lezen toegang tot de gedeelde mappen die u wilt analyseren in de machtigingen voor gedeelde mappen van TOS en voer vervolgens een scan uit vanuit de webinterface. De scangeschiedenis wordt opgeslagen in de applicatiegegevensmap op de NAS."
+
+[nb-no]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens er et originalt analyseverktøy for lagringsbruk med skrivebeskyttet tilgang, laget for TerraMaster TOS. Det skanner de delte mappene du gir tilgang til, viser mappebruk i et tredigram (treemap), lister opp de største filene, lagrer skannehistorikk og rangerer mapper som har vokst siden forrige skanning. Det sletter, flytter eller endrer aldri filene dine. Gi applikasjonsbrukeren for Storage Lens skrivebeskyttet tilgang til de delte mappene du vil analysere, i TOS-tillatelsene for delte mapper, og kjør deretter en skanning fra webgrensesnittet. Skannehistorikken lagres i applikasjonens datamappe på NAS-en."
+
+[sv-se]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens är ett originalverktyg för analys av lagringsanvändning med skrivskyddad åtkomst, byggt för TerraMaster TOS. Det skannar de delade mappar du ger åtkomst till, visar mappanvändning i ett träddiagram (treemap), listar de största filerna, sparar skanningshistorik och rangordnar mappar som har vuxit sedan föregående skanning. Det raderar, flyttar eller ändrar aldrig dina filer. Ge applikationsanvändaren för Storage Lens skrivskyddad åtkomst till de delade mappar du vill analysera i TOS behörigheter för delade mappar och kör sedan en skanning från webbgränssnittet. Skanningshistoriken lagras i applikationens datamapp på NAS-enheten."
+
+[el-gr]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Το Storage Lens είναι ένα πρωτότυπο εργαλείο ανάλυσης χρήσης αποθηκευτικού χώρου, μόνο για ανάγνωση, σχεδιασμένο για το TerraMaster TOS. Σαρώνει τους κοινόχρηστους φακέλους που εξουσιοδοτείτε, εμφανίζει τη χρήση των φακέλων σε δενδροδιάγραμμα (treemap), καταγράφει τα μεγαλύτερα αρχεία, διατηρεί ιστορικό σαρώσεων και κατατάσσει τους φακέλους που αυξήθηκαν από την προηγούμενη σάρωση. Δεν διαγράφει, δεν μετακινεί και δεν τροποποιεί ποτέ τα αρχεία σας. Παραχωρήστε στον χρήστη της εφαρμογής Storage Lens πρόσβαση μόνο για ανάγνωση στους κοινόχρηστους φακέλους που θέλετε να αναλύσετε στα δικαιώματα κοινόχρηστων φακέλων του TOS και, στη συνέχεια, εκτελέστε μια σάρωση από τη διεπαφή ιστού. Το ιστορικό σαρώσεων αποθηκεύεται στον κατάλογο δεδομένων της εφαρμογής στο NAS."
+
+[ro-ro]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens este un analizator original, numai în citire, al utilizării spațiului de stocare, creat pentru TerraMaster TOS. Scanează folderele partajate pe care le autorizați, afișează utilizarea folderelor într-o hartă arborescentă (treemap), listează cele mai mari fișiere, păstrează istoricul scanărilor și clasează folderele care au crescut de la scanarea anterioară. Nu șterge, nu mută și nu modifică niciodată fișierele dumneavoastră. Acordați utilizatorului aplicației Storage Lens acces numai în citire la folderele partajate pe care doriți să le analizați, în permisiunile pentru foldere partajate din TOS, apoi rulați o scanare din interfața web. Istoricul scanărilor este stocat în directorul de date al aplicației de pe NAS."
+
+[th-th]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens เป็นเครื่องมือวิเคราะห์การใช้พื้นที่จัดเก็บข้อมูลแบบอ่านอย่างเดียวที่พัฒนาขึ้นเองสำหรับ TerraMaster TOS เครื่องมือนี้จะสแกนโฟลเดอร์ที่แชร์ที่คุณอนุญาต แสดงการใช้พื้นที่ของโฟลเดอร์ในรูปแบบทรีแมป (treemap) แสดงรายการไฟล์ที่ใหญ่ที่สุด เก็บประวัติการสแกน และจัดอันดับโฟลเดอร์ที่มีขนาดเพิ่มขึ้นตั้งแต่การสแกนครั้งก่อน เครื่องมือนี้จะไม่ลบ ย้าย หรือแก้ไขไฟล์ของคุณเลย โปรดให้สิทธิ์การเข้าถึงแบบอ่านอย่างเดียวแก่ผู้ใช้แอปพลิเคชัน Storage Lens สำหรับโฟลเดอร์ที่แชร์ที่คุณต้องการวิเคราะห์ในการตั้งค่าสิทธิ์โฟลเดอร์ที่แชร์ของ TOS จากนั้นจึงเรียกใช้การสแกนจากเว็บอินเทอร์เฟซ ประวัติการสแกนจะถูกเก็บไว้ในไดเรกทอรีข้อมูลของแอปพลิเคชันบน NAS"
+
+[vi-vn]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens là công cụ phân tích mức sử dụng dung lượng lưu trữ chỉ đọc, được phát triển nguyên bản cho TerraMaster TOS. Công cụ quét các thư mục dùng chung mà bạn cấp quyền, hiển thị mức sử dụng của thư mục dưới dạng bản đồ cây (treemap), liệt kê các tệp lớn nhất, lưu lịch sử quét và xếp hạng các thư mục đã tăng dung lượng kể từ lần quét trước. Công cụ không bao giờ xóa, di chuyển hay sửa đổi tệp của bạn. Hãy cấp cho người dùng ứng dụng Storage Lens quyền truy cập chỉ đọc vào các thư mục dùng chung mà bạn muốn phân tích trong phần quyền thư mục dùng chung của TOS, sau đó chạy quét từ giao diện web. Lịch sử quét được lưu trong thư mục dữ liệu của ứng dụng trên NAS."
+
+[id-id]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens adalah penganalisis penggunaan penyimpanan asli yang hanya-baca, dibuat untuk TerraMaster TOS. Aplikasi ini memindai folder bersama yang Anda izinkan, menampilkan penggunaan folder dalam peta pohon (treemap), mencantumkan file terbesar, menyimpan riwayat pemindaian, dan memberi peringkat folder yang bertambah sejak pemindaian sebelumnya. Aplikasi ini tidak pernah menghapus, memindahkan, atau mengubah file Anda. Berikan pengguna aplikasi Storage Lens akses hanya-baca ke folder bersama yang ingin Anda analisis dalam izin folder bersama TOS, lalu jalankan pemindaian dari antarmuka web. Riwayat pemindaian disimpan di direktori data aplikasi di NAS."
+
+[ar-sa]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens هو أداة أصلية لتحليل استخدام مساحة التخزين للقراءة فقط، صُممت لنظام TerraMaster TOS. تقوم بفحص المجلدات المشتركة التي تمنحها الإذن، وتعرض استخدام المجلدات في خريطة شجرية (treemap)، وتسرد أكبر الملفات، وتحفظ سجل الفحص، وترتب المجلدات التي ازداد حجمها منذ الفحص السابق. ولا تحذف ملفاتك أو تنقلها أو تعدلها أبدًا. امنح مستخدم تطبيق Storage Lens حق الوصول للقراءة فقط إلى المجلدات المشتركة التي تريد تحليلها في أذونات المجلدات المشتركة في TOS، ثم شغّل الفحص من واجهة الويب. يُحفظ سجل الفحص في دليل بيانات التطبيق على جهاز NAS."
+
+[he-il]
+name = "Storage Lens"
+auth = "__PUBLISHER__"
+descript = "Storage Lens הוא מנתח מקורי לקריאה בלבד של שימוש באחסון, שנבנה עבור TerraMaster TOS. הוא סורק את התיקיות המשותפות שאישרתם, מציג את השימוש בתיקיות במפת עץ (treemap), מפרט את הקבצים הגדולים ביותר, שומר היסטוריית סריקות ומדרג תיקיות שגדלו מאז הסריקה הקודמת. הוא לעולם אינו מוחק, מעביר או משנה את הקבצים שלכם. העניקו למשתמש היישום Storage Lens גישת קריאה בלבד לתיקיות המשותפות שברצונכם לנתח בהרשאות התיקיות המשותפות של TOS, ולאחר מכן הפעילו סריקה מממשק האינטרנט. היסטוריית הסריקות נשמרת בספריית נתוני היישום ב-NAS."

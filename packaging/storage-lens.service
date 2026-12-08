@@ -1,0 +1,28 @@
+[Unit]
+Description=Storage Lens read-only storage usage analyzer
+After=network.target
+
+[Service]
+Type=simple
+User=storage-lens-fe2131art
+Group=storage-lens-fe2131art
+WorkingDirectory=/usr/local/storage-lens-fe2131art
+ExecStart=/usr/local/storage-lens-fe2131art/bin/storage-lens --data-dir /usr/local/storage-lens-fe2131art/data --socket /var/api/storage-lens-fe2131art.sock --webui-dir /usr/local/storage-lens-fe2131art/webui
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/usr/local/storage-lens-fe2131art/data /usr/local/storage-lens-fe2131art/logs /var/api
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

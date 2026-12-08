@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+APP_ID="storage-lens-fe2131art"
+mkdir -p "/usr/local/${APP_ID}/data" "/usr/local/${APP_ID}/logs" /var/api
+exit 0

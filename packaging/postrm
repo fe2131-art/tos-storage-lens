@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+APP_ID="storage-lens-fe2131art"
+APP_DIR="/usr/local/${APP_ID}"
+systemctl daemon-reload 2>/dev/null || true
+rm -f "/var/api/${APP_ID}.sock"
+if [ "$1" = "purge" ]; then
+    # Purge removes only Storage Lens history and extracted WebUI files.
+    # Scanned shared folders are never touched.
+    rm -rf "${APP_DIR}/data" "${APP_DIR}/logs" "${APP_DIR}/webui"
+fi
+exit 0

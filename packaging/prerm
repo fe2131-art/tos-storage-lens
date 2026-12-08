@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+APP_ID="storage-lens-fe2131art"
+systemctl stop "${APP_ID}.service" 2>/dev/null || true
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    systemctl disable "${APP_ID}.service" 2>/dev/null || true
+fi
+exit 0

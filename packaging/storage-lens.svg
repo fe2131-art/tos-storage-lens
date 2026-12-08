@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Storage Lens">
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#12355b"/>
+  <rect x="24" y="28" width="54" height="18" rx="5" fill="#2ec4b6"/>
+  <rect x="24" y="52" width="38" height="18" rx="5" fill="#f4a261"/>
+  <rect x="24" y="76" width="26" height="18" rx="5" fill="#e9c46a"/>
+  <circle cx="83" cy="78" r="25" fill="none" stroke="#ffffff" stroke-width="9"/>
+  <line x1="101" y1="96" x2="116" y2="111" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+</svg>

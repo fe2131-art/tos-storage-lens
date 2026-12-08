@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+APP_ID="storage-lens-fe2131art"
+APP_DIR="/usr/local/${APP_ID}"
+
+mkdir -p "${APP_DIR}/data" "${APP_DIR}/logs" "${APP_DIR}/webui" /var/api
+if [ -f "${APP_DIR}/webui.bz2" ]; then
+    tar -xjf "${APP_DIR}/webui.bz2" -C "${APP_DIR}/webui"
+fi
+chmod 0755 "${APP_DIR}/bin/storage-lens"
+chmod 0750 "${APP_DIR}/data" "${APP_DIR}/logs"
+if id "${APP_ID}" >/dev/null 2>&1; then
+    chown -R "${APP_ID}:${APP_ID}" "${APP_DIR}/data" "${APP_DIR}/logs"
+    # Membership in allusers only makes the application user eligible for
+    # shared-folder grants.  It does not grant access by itself: the NAS
+    # administrator still chooses read-only access per shared folder in
+    # TOS shared-folder permissions.
+    usermod -aG allusers "${APP_ID}" 2>/dev/null || true
+fi
+systemctl daemon-reload 2>/dev/null || true
+systemctl enable "${APP_ID}.service" 2>/dev/null || true
+systemctl restart "${APP_ID}.service" 2>/dev/null || \
+    systemctl start "${APP_ID}.service" 2>/dev/null || true
+exit 0
