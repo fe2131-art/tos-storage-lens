@@ -1,5 +1,6 @@
 import json
 import os
+import socket
 import sys
 import tempfile
 import threading
@@ -13,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 from storage_lens import (  # noqa: E402
     StorageLens,
     ThreadingTCPHTTPServer,
+    ThreadingUnixHTTPServer,
     make_handler,
     valid_tos_auth,
 )
@@ -142,3 +144,36 @@ class StorageLensTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnixSocketTest(unittest.TestCase):
+    def test_health_over_unix_socket(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            root = base / "shared"
+            root.mkdir()
+            lens = StorageLens(base / "data", configured_roots=[root])
+            handler = make_handler(lens, base, require_tos_auth=True)
+            socket_path = base / "api.sock"
+            server = ThreadingUnixHTTPServer(str(socket_path), handler)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                with socket.socket(socket.AF_UNIX) as client:
+                    client.settimeout(5)
+                    client.connect(str(socket_path))
+                    client.sendall(
+                        b"GET /health HTTP/1.1\r\nHost: tos\r\n"
+                        b"Connection: close\r\n\r\n"
+                    )
+                    response = b""
+                    while True:
+                        chunk = client.recv(4096)
+                        if not chunk:
+                            break
+                        response += chunk
+                self.assertIn(b"200 OK", response)
+                self.assertIn(b'"status": "ok"', response)
+            finally:
+                server.shutdown()
+                server.server_close()

@@ -830,6 +830,13 @@ class RequestHandler(BaseHTTPRequestHandler):
     webui_dir: Path
     require_tos_auth: bool
 
+    def address_string(self) -> str:
+        # Unix-socket clients have no IP address; BaseHTTPRequestHandler
+        # would otherwise fail while logging the first response.
+        if isinstance(self.client_address, (tuple, list)) and self.client_address:
+            return str(self.client_address[0])
+        return "unix-socket"
+
     def log_message(self, format: str, *args: Any) -> None:
         log("INFO", f"{self.address_string()} {format % args}")
 
