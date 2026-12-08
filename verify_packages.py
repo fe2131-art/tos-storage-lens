@@ -109,6 +109,7 @@ def verify_package(path: Path, platform: str) -> list[str]:
         "id": APP_ID,
         "icon": f"/images/icons/{APP_ID}.svg",
         "publisher": "fe2131-art",
+        "path": f"/{APP_ID}/",
         "version": VERSION,
         "platform": platform,
         "application_type": "deb",
@@ -116,6 +117,7 @@ def verify_package(path: Path, platform: str) -> list[str]:
         "package": APP_ID,
         "user": APP_ID,
         "open_path": False,
+        "type": "iframe",
     }
     for key, expected in expected_config.items():
         if config.get(key) != expected:
