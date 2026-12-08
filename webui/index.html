@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Storage Lens</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Storage Lens</h1>
+          <p class="tagline">See where your shared-folder space goes.</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge badge-readonly" title="Storage Lens never deletes, moves, or modifies files.">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Read-only
+        </span>
+        <span id="scan-state-badge" class="badge" hidden></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shown instead of the app when TOS returns 401/403. -->
+  <section id="auth-panel" class="auth-panel" hidden aria-labelledby="auth-title">
+    <div class="auth-card">
+      <h2 id="auth-title">Sign in to TOS to continue</h2>
+      <p id="auth-message">
+        Storage Lens could not verify your TOS session, or your account does not
+        have permission to view storage usage. Sign in to TOS with an account
+        that can access the shared folders, then reload this page.
+      </p>
+      <button type="button" id="auth-retry" class="btn btn-primary">Try again</button>
+    </div>
+  </section>
+
+  <main id="main" class="layout">
+    <!-- Live region for status announcements (scan progress, errors). -->
+    <p id="live-region" class="visually-hidden" role="status" aria-live="polite"></p>
+    <div id="banner" class="banner" role="alert" hidden>
+      <span id="banner-text"></span>
+      <button type="button" id="banner-dismiss" class="banner-dismiss" aria-label="Dismiss message">&times;</button>
+    </div>
+
+    <!-- Scan controls -->
+    <section class="card" aria-labelledby="scan-heading">
+      <div class="card-head">
+        <h2 id="scan-heading">Scan shared folders</h2>
+        <button type="button" id="refresh-btn" class="btn btn-ghost">Refresh</button>
+      </div>
+      <p id="permission-hint" class="hint" hidden></p>
+
+      <fieldset id="roots-fieldset" class="roots-fieldset">
+        <legend class="visually-hidden">Shared folders to scan</legend>
+        <div id="roots-list" class="roots-list">
+          <p class="empty-note" id="roots-loading">Loading shared folders&hellip;</p>
+        </div>
+      </fieldset>
+
+      <div class="scan-actions">
+        <button type="button" id="scan-btn" class="btn btn-primary" disabled>Scan now</button>
+        <span id="scan-selection-note" class="hint"></span>
+      </div>
+
+      <div id="progress" class="progress" hidden>
+        <div class="progress-head">
+          <span id="progress-label">Scanning&hellip;</span>
+          <span id="progress-elapsed" class="hint"></span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-label="Scan progress"
+             aria-valuemin="0" aria-valuemax="100" aria-valuetext="Scanning" id="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <dl id="progress-stats" class="progress-stats"></dl>
+        <p id="progress-path" class="progress-path" title=""></p>
+      </div>
+    </section>
+
+    <!-- Totals -->
+    <section aria-labelledby="totals-heading">
+      <h2 id="totals-heading" class="visually-hidden">Totals from the latest scan</h2>
+      <div id="totals" class="totals">
+        <div class="stat-card">
+          <span class="stat-label">Total size</span>
+          <span class="stat-value" id="stat-bytes">&mdash;</span>
+          <span class="stat-sub" id="stat-bytes-sub">No scan yet</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Files</span>
+          <span class="stat-value" id="stat-files">&mdash;</span>
+          <span class="stat-sub" id="stat-files-sub">&nbsp;</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Folders</span>
+          <span class="stat-value" id="stat-dirs">&mdash;</span>
+          <span class="stat-sub" id="stat-dirs-sub">&nbsp;</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Unreadable items</span>
+          <span class="stat-value" id="stat-errors">&mdash;</span>
+          <span class="stat-sub" id="stat-errors-sub">&nbsp;</span>
+        </div>
+      </div>
+      <p id="scan-meta" class="hint scan-meta"></p>
+    </section>
+
+    <!-- Treemap -->
+    <section class="card" aria-labelledby="treemap-heading">
+      <div class="card-head">
+        <h2 id="treemap-heading">Folder map</h2>
+        <span class="hint">Largest folders, sized by usage. Hover or tap a block for details.</span>
+      </div>
+      <div id="treemap-wrap" class="treemap-wrap">
+        <canvas id="treemap" tabindex="0" role="img"
+                aria-label="Treemap of the largest folders. Use the folder table below for the same data in text form."></canvas>
+        <div id="treemap-tooltip" class="treemap-tooltip" hidden></div>
+        <p id="treemap-empty" class="empty-note">Run a scan to see the folder map.</p>
+      </div>
+      <div id="folder-detail" class="folder-detail" hidden aria-live="polite"></div>
+    </section>
+
+    <div class="grid-2">
+      <!-- Folders table -->
+      <section class="card" aria-labelledby="folders-heading">
+        <div class="card-head">
+          <h2 id="folders-heading">Largest folders</h2>
+          <span class="hint" id="folders-count"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="folders-table">
+            <thead>
+              <tr>
+                <th scope="col">Folder</th>
+                <th scope="col" class="num">Size</th>
+                <th scope="col" class="num">Share</th>
+                <th scope="col" class="num">Files</th>
+              </tr>
+            </thead>
+            <tbody id="folders-body">
+              <tr><td colspan="4" class="empty-cell">No scan results yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Largest files -->
+      <section class="card" aria-labelledby="largest-heading">
+        <div class="card-head">
+          <h2 id="largest-heading">Largest files</h2>
+          <span class="hint" id="largest-count"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="largest-table">
+            <thead>
+              <tr>
+                <th scope="col">File</th>
+                <th scope="col" class="num">Size</th>
+                <th scope="col">Modified</th>
+              </tr>
+            </thead>
+            <tbody id="largest-body">
+              <tr><td colspan="3" class="empty-cell">No scan results yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <!-- Extensions -->
+      <section class="card" aria-labelledby="extensions-heading">
+        <div class="card-head">
+          <h2 id="extensions-heading">By file type</h2>
+          <span class="hint" id="extensions-count"></span>
+        </div>
+        <ul id="extensions-list" class="bar-list">
+          <li class="empty-note">No scan results yet.</li>
+        </ul>
+      </section>
+
+      <!-- Growth -->
+      <section class="card" aria-labelledby="growth-heading">
+        <div class="card-head">
+          <h2 id="growth-heading">Fastest growing</h2>
+          <span class="hint" id="growth-note"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="growth-table">
+            <thead>
+              <tr>
+                <th scope="col">Folder</th>
+                <th scope="col" class="num">Change</th>
+                <th scope="col" class="num">Now</th>
+              </tr>
+            </thead>
+            <tbody id="growth-body">
+              <tr><td colspan="3" class="empty-cell">Growth appears after two scans.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- History -->
+    <section class="card" aria-labelledby="history-heading">
+      <div class="card-head">
+        <h2 id="history-heading">Scan history</h2>
+        <span class="hint" id="history-note"></span>
+      </div>
+      <div id="history-chart" class="history-chart" role="img"
+           aria-label="Bar chart of total size per scan. Details are in the table below.">
+        <p class="empty-note" id="history-empty">No scans yet. Your first scan will appear here.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table" id="history-table">
+          <thead>
+            <tr>
+              <th scope="col">Scan</th>
+              <th scope="col">Started</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Size</th>
+              <th scope="col" class="num">Files</th>
+              <th scope="col" class="num">Errors</th>
+              <th scope="col"><span class="visually-hidden">Action</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="7" class="empty-cell">No scans yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>
+        Storage Lens is read-only: it measures shared folders and never deletes,
+        moves, renames, or modifies any file. Sizes reflect the folders your
+        TOS account can access at scan time.
+      </p>
+    </footer>
+  </main>
+
+  <noscript>
+    <p class="noscript-note">Storage Lens needs JavaScript to load scan results.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
